@@ -1,0 +1,72 @@
+@startuml
+hide circle
+skinparam classAttributeIconSize 0
+skinparam roundcorner 5
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 10
+skinparam class {
+    BackgroundColor white
+    ArrowColor #175e96
+    BorderColor #175e96
+    FontColor #084c61
+    HeaderBackgroundColor #F4F7F9
+}
+
+class ImageFramework {
+    - IFilter filter
+    - CompressionTemplate compression
+    + int[] filter(int[] data)
+    + int[] compresser(int[] data)
+    + void setFilter(IFilter filter)
+    + void setCompression(CompressionTemplate compression)
+}
+
+interface IFilter {
+    + int[] filter(int[] data)
+}
+
+class FiltreStandard {
+    + int[] filter(int[] data)
+}
+
+class FiltreContraste {
+    - Integer facteur
+    + int[] filter(int[] data)
+}
+
+class FilterAdapter {
+    - String filterName
+    - ImplNonStandard legacy
+    + int[] filter(int[] data)
+}
+
+class ImplNonStandard {
+    + int[] appliquerFiltre(String filterName, int[] data)
+}
+
+abstract class CompressionTemplate {
+    + {final} int[] compresser(int[] data)
+    # {abstract} int[] etape1(int[] data)
+    # {abstract} int[] etape2(int[] data)
+}
+
+class CompressionRapide {
+    # int[] etape1(int[] data)
+    # int[] etape2(int[] data)
+}
+
+class CompressionHaute {
+    # int[] etape1(int[] data)
+    # int[] etape2(int[] data)
+}
+
+ImageFramework "1" o-- "1" IFilter : -filter \n delegates >
+ImageFramework "1" o-- "1" CompressionTemplate : -compression \n delegates >
+IFilter <|.. FiltreStandard
+IFilter <|.. FiltreContraste
+IFilter <|.. FilterAdapter
+FilterAdapter "1" o-- "1" ImplNonStandard : -legacy \n adapts >
+CompressionTemplate <|-- CompressionRapide
+CompressionTemplate <|-- CompressionHaute
+@enduml
