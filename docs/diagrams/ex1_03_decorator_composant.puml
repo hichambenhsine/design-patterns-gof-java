@@ -1,0 +1,42 @@
+@startuml
+hide circle
+skinparam classAttributeIconSize 0
+skinparam roundcorner 5
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 10
+skinparam class {
+    BackgroundColor white
+    ArrowColor #175e96
+    BorderColor #175e96
+    FontColor #084c61
+    HeaderBackgroundColor #F4F7F9
+}
+
+interface Composant {
+    + String traitement()
+}
+
+class ComposantConcret {
+    + String traitement()
+}
+
+abstract class Decorateur {
+    # Composant composant
+    + String traitement()
+}
+
+class DecorateurConcretA {
+    + String traitement()
+}
+
+class DecorateurConcretB {
+    + String traitement()
+}
+
+Composant <|.. ComposantConcret
+Composant <|.. Decorateur
+Decorateur <|-- DecorateurConcretA
+Decorateur <|-- DecorateurConcretB
+Decorateur "1" o-- "1" Composant : -composant \n decorates >
+@enduml

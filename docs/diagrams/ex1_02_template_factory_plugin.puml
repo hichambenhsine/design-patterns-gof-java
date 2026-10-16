@@ -1,0 +1,46 @@
+@startuml
+hide circle
+skinparam classAttributeIconSize 0
+skinparam roundcorner 5
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 10
+skinparam class {
+    BackgroundColor white
+    ArrowColor #175e96
+    BorderColor #175e96
+    FontColor #084c61
+    HeaderBackgroundColor #F4F7F9
+}
+
+abstract class Plugin {
+    + {final} String executer()
+    # {abstract} String partie1()
+    # {abstract} String partie2()
+}
+
+class PluginImplA {
+    # String partie1()
+    # String partie2()
+}
+
+class PluginImplB {
+    # String partie1()
+    # String partie2()
+}
+
+interface PluginFactory {
+    + Plugin creerPlugin(String type)
+}
+
+class PluginFactoryImpl {
+    + Plugin creerPlugin(String type)
+}
+
+Plugin <|-- PluginImplA
+Plugin <|-- PluginImplB
+PluginFactory <|.. PluginFactoryImpl
+PluginFactoryImpl ..> Plugin : creates >
+PluginFactoryImpl ..> PluginImplA : instantiates >
+PluginFactoryImpl ..> PluginImplB : instantiates >
+@enduml

@@ -1,0 +1,47 @@
+@startuml
+hide circle
+skinparam classAttributeIconSize 0
+skinparam roundcorner 5
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 10
+skinparam class {
+    BackgroundColor white
+    ArrowColor #175e96
+    BorderColor #175e96
+    FontColor #084c61
+    HeaderBackgroundColor #F4F7F9
+}
+
+abstract class Figure {
+    # String nom
+    + {abstract} Double surface()
+    + {abstract} Double perimetre()
+}
+
+class Cercle {
+    - Double rayon
+    + Double surface()
+    + Double perimetre()
+}
+
+class Rectangle {
+    - Double largeur
+    - Double hauteur
+    + Double surface()
+    + Double perimetre()
+}
+
+class GroupeFigures {
+    - List<Figure> figures
+    + void ajouter(Figure figure)
+    + void retirer(Figure figure)
+    + Double surface()
+    + Double perimetre()
+}
+
+Figure <|-- Cercle
+Figure <|-- Rectangle
+Figure <|-- GroupeFigures
+GroupeFigures "1" o-- "0..*" Figure : -figures \n contains >
+@enduml

@@ -1,0 +1,49 @@
+@startuml
+hide circle
+skinparam classAttributeIconSize 0
+skinparam roundcorner 5
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 10
+skinparam class {
+    BackgroundColor white
+    ArrowColor #175e96
+    BorderColor #175e96
+    FontColor #084c61
+    HeaderBackgroundColor #F4F7F9
+}
+
+class Joueur {
+    - String nom
+    - Integer score
+    - List<Observateur> observateurs
+    + void attacher(Observateur observateur)
+    + void detacher(Observateur observateur)
+    + void setScore(Integer score)
+    - void notifier()
+}
+
+interface Observateur {
+    + void actualiser(Joueur joueur)
+}
+
+class Couloir {
+    + void actualiser(Joueur joueur)
+}
+
+class Camera {
+    + void actualiser(Joueur joueur)
+}
+
+class Gardien {
+    + void actualiser(Joueur joueur)
+}
+
+Joueur "1" o-- "0..*" Observateur : -observateurs \n notifies >
+Observateur <|.. Couloir
+Observateur <|.. Camera
+Observateur <|.. Gardien
+Couloir ..> Joueur : reads score >
+Camera ..> Joueur : reads score >
+Gardien ..> Joueur : reads score >
+@enduml
