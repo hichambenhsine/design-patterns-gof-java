@@ -14,7 +14,7 @@ skinparam class {
 }
 
 abstract class Plugin {
-    + {final} String executer()
+    + final String executer()
     # {abstract} String partie1()
     # {abstract} String partie2()
 }

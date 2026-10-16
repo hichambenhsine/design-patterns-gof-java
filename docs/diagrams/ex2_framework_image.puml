@@ -46,7 +46,7 @@ class ImplNonStandard {
 }
 
 abstract class CompressionTemplate {
-    + {final} int[] compresser(int[] data)
+    + final int[] compresser(int[] data)
     # {abstract} int[] etape1(int[] data)
     # {abstract} int[] etape2(int[] data)
 }
